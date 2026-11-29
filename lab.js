@@ -1,4 +1,3 @@
-/* معمل JavaScript التفاعلي — UI: editor, worker runner, challenges panel */
 (function (global) {
 'use strict';
 var CORE = global.JS_LAB_CORE;
@@ -15,7 +14,6 @@ var missionsPanel = document.getElementById('missions-panel');
 var done = {};
 var activeChallenge = null;
 
-/* ---------- persistence ---------- */
 function save() {
   try {
     localStorage.setItem(LAB_KEY, JSON.stringify({ code: inEl.value, done: done }));
@@ -34,7 +32,6 @@ function load() {
   } catch (e) {}
 }
 
-/* ---------- output ---------- */
 function printLines(lines) {
   lines.forEach(function (l) {
     var div = document.createElement('div');
@@ -45,7 +42,6 @@ function printLines(lines) {
   outEl.scrollTop = outEl.scrollHeight;
 }
 
-/* ---------- worker-based runner (kills infinite loops) ---------- */
 var workerUrl = null;
 function makeWorker() {
   if (workerUrl) return workerUrl;
@@ -94,7 +90,7 @@ function runCode(code, cb) {
     };
     w.postMessage(code);
   } catch (err) {
-    /* no Worker support: run in-page (no timeout protection) */
+
     var res = CORE.run(code);
     if (res.value !== undefined && !res.error) {
       res.lines.push({ text: '← ' + CORE.fmt(res.value), cls: 't-ok' });
@@ -109,7 +105,6 @@ function runCode(code, cb) {
   }
 }
 
-/* ---------- challenges ---------- */
 function currentChallenge() {
   for (var i = 0; i < CHALLENGES.length; i++) if (!done[CHALLENGES[i].id]) return CHALLENGES[i];
   return null;
@@ -179,7 +174,6 @@ function afterRun(res) {
   }
 }
 
-/* ---------- wire up ---------- */
 runBtn.addEventListener('click', function () {
   runCode(inEl.value, afterRun);
   save();

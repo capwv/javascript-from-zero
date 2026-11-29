@@ -1,8 +1,6 @@
-/* معمل JavaScript التفاعلي — core: runner + challenges (no DOM, testable in node) */
 (function (global) {
 'use strict';
 
-/* ---------- value formatting (same in browser and node) ---------- */
 function fmt(v) {
   if (typeof v === 'string') return v;
   if (v === undefined) return 'undefined';
@@ -12,13 +10,12 @@ function fmt(v) {
     try {
       var s = JSON.stringify(v);
       if (s !== undefined) return s;
-    } catch (e) { /* circular -> fall through */ }
+    } catch (e) {  }
     return String(v);
   }
   return String(v);
 }
 
-/* ---------- run code, capture console + return value (sync only) ---------- */
 function run(code) {
   var lines = [];
   function push(cls) {
@@ -43,7 +40,6 @@ function run(code) {
   return { lines: lines, error: false, value: value };
 }
 
-/* ---------- normalize console output for challenge checking ---------- */
 function outText(result) {
   return result.lines.map(function (l) { return l.text; }).join('\n').replace(/\s+$/g, '');
 }
@@ -64,7 +60,6 @@ function checkChallenge(ch, code) {
   };
 }
 
-/* ---------- guided challenges (expected outputs verified by real execution) ---------- */
 var CHALLENGES = [
   { id: 'hello', title: 'أول طباعة',
     desc: 'اطبع الجملة دي بالظبط في الكونسول: أهلاً يا عالم',

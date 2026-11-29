@@ -1,4 +1,3 @@
-/* Curriculum part 2: objects, DOM selection, DOM events, forms, timers, fetch, capstone */
 var CURRICULUM = window.CURRICULUM || [];
 CURRICULUM.push(
 {
